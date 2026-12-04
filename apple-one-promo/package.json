@@ -5,6 +5,7 @@
   "description": "Apple One Familiar — promo vertical 1080x1920 60fps 15s (Remotion)",
   "scripts": {
     "audio": "node scripts/generate-audio.mjs",
+    "sfx": "node scripts/generate-sfx.mjs",
     "dev": "remotion studio src/index.ts",
     "still": "remotion still src/index.ts AppleOnePromo out/still.png --frame=840",
     "render": "remotion render src/index.ts AppleOnePromo out/apple-one-promo.mp4 --codec=h264 --crf=16"

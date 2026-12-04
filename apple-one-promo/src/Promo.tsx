@@ -64,6 +64,7 @@ export const Promo: React.FC = () => {
         src={staticFile(AUDIO_FILE)}
         volume={(f) => interpolate(f, [0, 20, DURATION - 70, DURATION], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
       />
+      <Audio src={staticFile("audio/sfx.wav")} volume={0.85} />
       <MotionBlurGate>
         <Content />
       </MotionBlurGate>
