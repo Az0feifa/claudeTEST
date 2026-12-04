@@ -4,7 +4,7 @@ import { AnimatedWords, Line } from "../components/AnimatedWords";
 import { AudioWaves } from "../components/Wave";
 import { GlassCard, Tint } from "../components/GlassCard";
 import { AppIcon, ICON_COLOR, IconKind } from "../components/Icons";
-import { WhipFilter } from "../components/Whip";
+import { whipCss } from "../components/Whip";
 import { C, FONT } from "../theme";
 import { bell, clamp01, SPR_ICON, sp, whipEase } from "../motion";
 
@@ -21,7 +21,7 @@ const ITEMS: Item[] = [
   { kind: "tv", tint: "lav", title: "APPLE TV", hi: [{ text: "Apple Originals:", size: 1.12 }, { text: "series y películas" }], hiSize: 84, details: "Estrenos semanales • Sin anuncios", detailSize: 38 },
 ];
 
-const ServiceCard: React.FC<{ item: Item; index: number; p: number }> = ({ item, index, p }) => {
+const ServiceCard: React.FC<{ item: Item; index: number; p: number; zoom: number; idleX: number }> = ({ item, index, p, zoom, idleX }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const rf = f - index * SUB; // frame relativo a esta sub-escena
@@ -31,13 +31,17 @@ const ServiceCard: React.FC<{ item: Item; index: number; p: number }> = ({ item,
   const iconIn = Math.max(0, sp(rf, fps, SPR_ICON, 6));
   const wig = Math.sin(f / 15 + index) * 8;
   const glow = item.kind === "tv" ? 0.7 + 0.3 * Math.sin(f / 12) + Math.max(0, 1 - Math.abs(rf - 14) / 10) : 0.18;
+  // Cámara 2D con perspectiva simulada (sin preserve-3d: el 3D por software parpadeaba al renderizar)
+  const rel = index - p;
+  const sc = 1200 / (1200 + rel * GAP_Z - zoom);
+  const camX = rel * GAP_X * sc - idleX;
   const visible = rf > -40 && rf < SUB + 40;
   if (!visible) return null;
   return (
     <div
       style={{
         position: "absolute", left: 540 - 480, top: 960 - 540, width: 960, height: 1080,
-        transform: `translate3d(${index * GAP_X}px, ${Math.sin(f / 60 + index) * 3}px, ${-index * GAP_Z}px) rotateY(${Math.sin(f / 90 + index) * 1.2}deg) rotateX(${Math.cos(f / 100 + index) * 0.6}deg)`,
+        transform: `translate(${camX}px, ${Math.sin(f / 60 + index) * 3}px) scale(${sc})`,
         filter: dof > 0.3 ? `blur(${dof}px)` : undefined,
       }}
     >
@@ -77,12 +81,11 @@ export const Scene2: React.FC = () => {
   const ca = 4 * vel;
   const idle = Math.sin(f / 70) * 18;
   return (
-    <AbsoluteFill style={{ filter: blur > 0.3 ? "url(#scene2-whip)" : undefined }}>
-      {blur > 0.3 && <WhipFilter id="scene2-whip" blur={blur} ca={ca} />}
-      <AbsoluteFill style={{ perspective: 1200, perspectiveOrigin: "50% 50%", transform: `rotateZ(${rot}deg)` }}>
-        <div style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d", transform: `translate3d(${-p * GAP_X - idle}px, 0, ${p * GAP_Z + vel * 260}px)` }}>
+    <AbsoluteFill style={{ filter: blur > 0.3 ? whipCss(blur, ca) : undefined }}>
+      <AbsoluteFill style={{ transform: `rotateZ(${rot}deg)` }}>
+        <div style={{ position: "absolute", inset: 0 }}>
           {ITEMS.map((it, i) => (
-            <ServiceCard key={it.title} item={it} index={i} p={p} />
+            <ServiceCard key={it.title} item={it} index={i} p={p} zoom={vel * 260} idleX={idle} />
           ))}
         </div>
       </AbsoluteFill>

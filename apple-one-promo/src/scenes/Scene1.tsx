@@ -25,8 +25,8 @@ export const Scene1: React.FC = () => {
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       {/* Íconos orbitando (3D) */}
-      <AbsoluteFill style={{ perspective: 1200, perspectiveOrigin: "50% 50%" }}>
-        <div style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d" }}>
+      <AbsoluteFill>
+        <div style={{ position: "absolute", inset: 0 }}>
           {ICONS.map((k, i) => {
             const a = (i / 3) * Math.PI * 2 + (f - 60) * 0.03 + 0.6;
             const x = Math.cos(a) * 400;
@@ -40,7 +40,7 @@ export const Scene1: React.FC = () => {
                 key={k}
                 style={{
                   position: "absolute", left: 540, top: 960, width: 0, height: 0,
-                  transform: `translate3d(${x}px, ${y}px, ${z}px) scale(${Math.max(0, appear)}) rotateZ(${wig}deg)`,
+                  transform: `translate(${x * (1200 / (1200 - z))}px, ${y * (1200 / (1200 - z))}px) scale(${Math.max(0, appear) * (1200 / (1200 - z))}) rotateZ(${wig}deg)`,
                   filter: `blur(${dof * 9}px)`,
                   opacity: clamp01((f - 60) / 6),
                 }}

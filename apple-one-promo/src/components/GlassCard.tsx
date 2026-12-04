@@ -16,7 +16,7 @@ export const GlassCard: React.FC<{
     style={{
       position: "relative", borderRadius: radius, overflow: "hidden",
       background: `${TINT[tint]}, rgba(255,255,255,0.65)`,
-      backdropFilter: "blur(24px) saturate(1.4)", WebkitBackdropFilter: "blur(24px) saturate(1.4)",
+      // backdrop-filter eliminado: provoca tiles/cuadros que parpadean en el render por software (Chromium headless)
       border: "1.5px solid rgba(255,255,255,0.9)",
       boxShadow:
         "0 30px 70px rgba(80,70,140,0.18), 0 8px 24px rgba(80,70,140,0.10), inset 0 2px 10px rgba(255,255,255,0.8), inset 0 -10px 30px rgba(255,255,255,0.25)",

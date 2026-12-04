@@ -44,14 +44,18 @@ export const AnimatedWords: React.FC<Props> = ({
       {lines.map((line, li) => {
         const words = line.text.split(" ");
         const fs = fontSize * (line.size ?? 1);
+        // la máscara solo hace falta durante la entrada; en reposo se quita (evita tiles que parpadean)
+        const settled = frame > start + (gi + words.length) * stagger + 70;
         return (
           <div
             key={li}
             style={{
               display: "flex", gap: `${fs * 0.26}px`, justifyContent: align === "center" ? "center" : "flex-start",
               padding: `${pad * fs}px 0.12em`, margin: `${(lineHeight - 1) * fs * 0.5 - pad * fs}px 0`,
-              WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
-              maskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
+              ...(settled ? {} : {
+                WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
+                maskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
+              }),
               whiteSpace: "nowrap",
             }}
           >
@@ -75,9 +79,8 @@ export const AnimatedWords: React.FC<Props> = ({
                     fontSize: fs, fontWeight: line.weight ?? weight, lineHeight: 1, letterSpacing,
                     color: col,
                     transform: `translateY(${55 * (1 - p)}px) scale(${0.85 + 0.15 * p})`,
-                    filter: `blur(${14 * (1 - clamp01(p))}px)`,
+                    filter: p < 0.985 ? `blur(${14 * (1 - clamp01(p))}px)` : undefined,
                     opacity: clamp01(p * 2.2),
-                    willChange: "transform, filter",
                   }}
                 >
                   {w}

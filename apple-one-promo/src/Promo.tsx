@@ -7,9 +7,10 @@ import { Scene1 } from "./scenes/Scene1";
 import { Scene2 } from "./scenes/Scene2";
 import { Scene3 } from "./scenes/Scene3";
 import { Scene4 } from "./scenes/Scene4";
-import { OVERLAP, T } from "./theme";
+import { DURATION, OVERLAP, T } from "./theme";
 
 // Ventanas (frames globales) con movimiento rápido → CameraMotionBlur solo ahí (ahorra render).
+export const USE_MOTION_BLUR = process.env.REMOTION_MOTION_BLUR === "1";
 const FAST: [number, number][] = [
   [58, 76], // zoom-through de "¿QUÉ ES APPLE ONE?"
   [T.s2, T.s2 + 17],
@@ -40,7 +41,7 @@ const Content: React.FC = () => (
 
 const MotionBlurGate: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const f = Math.floor(useCurrentFrame());
-  const fast = FAST.some(([a, b]) => f >= a && f <= b);
+  const fast = USE_MOTION_BLUR && FAST.some(([a, b]) => f >= a && f <= b);
   return fast ? (
     <CameraMotionBlur shutterAngle={220} samples={5}>{children}</CameraMotionBlur>
   ) : (
@@ -61,7 +62,7 @@ export const Promo: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: "#F5F7FA" }}>
       <Audio
         src={staticFile(AUDIO_FILE)}
-        volume={(f) => interpolate(f, [0, 20, 830, 900], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+        volume={(f) => interpolate(f, [0, 20, DURATION - 70, DURATION], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
       />
       <MotionBlurGate>
         <Content />

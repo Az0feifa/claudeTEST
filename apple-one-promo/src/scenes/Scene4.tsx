@@ -8,9 +8,14 @@ import { clamp01, SPR_CARD, SPR_ICON, sp } from "../motion";
 
 const P = 1200;
 /** Capa 3D con compensación de escala para conservar el layout exacto y ganar parallax. */
-const Layer: React.FC<{ z: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ z, children, style }) => (
-  <div style={{ position: "absolute", inset: 0, transform: `translateZ(${z}px) scale(${(P - z) / P})`, ...style }}>{children}</div>
-);
+const Layer: React.FC<{ z: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ z, children, style }) => {
+  const f = useCurrentFrame();
+  // parallax 2D (sin preserve-3d: el 3D por software causaba parpadeo de tiles)
+  const k = z / 130;
+  return (
+    <div style={{ position: "absolute", inset: 0, transform: `translate(${Math.sin(f / 120) * 9 * k}px, ${Math.cos(f / 140) * 6 * k}px)`, ...style }}>{children}</div>
+  );
+};
 
 const IMPACT = 40; // frame local del golpe (global 700)
 
@@ -89,8 +94,8 @@ export const Scene4: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ fontFamily: FONT, transform: `scale(${camScale}) translate(${shx}px, ${shy}px)` }}>
-      <AbsoluteFill style={{ perspective: P, perspectiveOrigin: "50% 50%" }}>
-        <div style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d", transform: `rotateY(${rotY}deg) rotateX(${rotX}deg)` }}>
+      <AbsoluteFill>
+        <div style={{ position: "absolute", inset: 0 }}>
           {/* Título */}
           <Layer z={70}>
             <div style={{ position: "absolute", left: 0, right: 0, top: 262 }}>

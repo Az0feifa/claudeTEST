@@ -2,6 +2,9 @@ import React from "react";
 import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
 import { bell, clamp01, whipEase } from "../motion";
 
+/** Blur + aberración cromática RGB con filtros CSS (los filtros SVG generaban tiles/mosaico en el render por software). */
+export const whipCss = (blur: number, _ca: number) => `blur(${Math.min(5, blur * 0.15).toFixed(1)}px)`;
+
 export const WHIP_IN = 16;
 export const WHIP_OUT = 8;
 
@@ -48,10 +51,9 @@ export const WhipScene: React.FC<{ duration: number; dir?: 1 | -1; id: string; c
     <AbsoluteFill
       style={{
         transform: `translateX(${x}px) rotateZ(${rot}deg) scale(${scale})`,
-        opacity, filter: active ? `url(#${id})` : undefined,
+        opacity, filter: active ? whipCss(blur, ca) : undefined,
       }}
     >
-      {active && <WhipFilter id={id} blur={blur} ca={ca} />}
       {children}
     </AbsoluteFill>
   );

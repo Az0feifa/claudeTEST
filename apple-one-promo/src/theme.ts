@@ -1,7 +1,7 @@
 export const FPS = 60;
 export const WIDTH = 1080;
 export const HEIGHT = 1920;
-export const DURATION = 900;
+export const DURATION = 990; // 16.5 s: placa final con ≥3 s de información completa en pantalla
 
 export const C = {
   ink: "#1D1D1F",
@@ -27,7 +27,7 @@ export const T = {
   s2c: 410,
   s3: 540,
   s4: 660,
-  end: 900,
+  end: 990,
   impact: 700, // golpe del precio (global)
 };
 export const OVERLAP = 8; // frames de solape para el whip de salida
