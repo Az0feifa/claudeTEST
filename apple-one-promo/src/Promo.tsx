@@ -12,7 +12,7 @@ import { DURATION, OVERLAP, T } from "./theme";
 // Ventanas (frames globales) con movimiento rápido → CameraMotionBlur solo ahí (ahorra render).
 export const USE_MOTION_BLUR = process.env.REMOTION_MOTION_BLUR === "1";
 const FAST: [number, number][] = [
-  [58, 76], // zoom-through de "¿QUÉ ES APPLE ONE?"
+  [T.s1 + 78, T.s1 + 96], // zoom-through de "¿QUÉ ES APPLE ONE?"
   [T.s2, T.s2 + 17],
   [T.s2b, T.s2b + 17],
   [T.s2c, T.s2c + 17],
@@ -34,7 +34,7 @@ const Content: React.FC = () => (
       <WhipScene id="w3" duration={T.s4 - T.s3 + OVERLAP} dir={-1}><Scene3 /></WhipScene>
     </SceneSeq>
     <SceneSeq name="4 · Placa final" from={T.s4} duration={T.end - T.s4}>
-      <WhipScene id="w4" duration={9999} dir={1}><Scene4 /></WhipScene>
+      <WhipScene id="w4" duration={9999} dir={1} noBlur><Scene4 /></WhipScene>
     </SceneSeq>
   </AbsoluteFill>
 );

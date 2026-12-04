@@ -17,7 +17,7 @@ const Layer: React.FC<{ z: number; children: React.ReactNode; style?: React.CSSP
   );
 };
 
-const IMPACT = 40; // frame local del golpe (global 700)
+const IMPACT = 42; // frame local del golpe (global 724 = beat 17)
 
 const PRICE_SIZE = 128;
 const PriceText: React.FC<{ color: string; style?: React.CSSProperties }> = ({ color, style }) => (
@@ -33,7 +33,7 @@ const ROWS: { kind: IconKind; tint: Tint; top: number; h: number; title: string;
 const Row: React.FC<{ row: (typeof ROWS)[number]; i: number }> = ({ row, i }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const start = 62 + i * 5;
+  const start = 85 + i * 5; // beat 18
   const p = sp(f, fps, SPR_CARD, start);
   const ip = Math.max(0, sp(f, fps, SPR_ICON, start + 4));
   const wig = Math.sin(f / 15 + i) * 8;
@@ -76,10 +76,10 @@ export const Scene4: React.FC = () => {
   const shy = Math.cos(d * 2.9) * 14 * shake;
 
   // Price slam
-  const fallT = clamp01((f - 30) / (IMPACT - 30));
+  const fallT = clamp01((f - 32) / (IMPACT - 32));
   const falling = f < IMPACT;
   const priceScale = falling ? 2.4 - 1.4 * Math.pow(fallT, 3) : 1 - 0.1 * Math.exp(-d / 9) * Math.sin(d * 0.48);
-  const priceOpacity = clamp01((f - 30) / 3);
+  const priceOpacity = clamp01((f - 32) / 3);
   const priceBlur = falling ? 14 * (1 - fallT) : 0;
   const ghostT = clamp01(d / 24);
   const ghostScale = 1 + 0.65 * (1 - Math.pow(1 - ghostT, 2));
@@ -87,9 +87,9 @@ export const Scene4: React.FC = () => {
   const ringT = clamp01(d / 24);
 
   // CTA
-  const ctaP = sp(f, fps, SPR_ICON, 118);
+  const ctaP = sp(f, fps, SPR_ICON, 127);
   const pulse = 1.02 + 0.02 * Math.sin(f / 9);
-  const shimmer = ((f - 126) % 96) / 56; // 0..1 cruza; >1 espera
+  const shimmer = ((f - 135) % 96) / 56; // 0..1 cruza; >1 espera
   const glow = 0.6 + 0.4 * Math.sin(f / 10);
 
   return (
@@ -136,7 +136,7 @@ export const Scene4: React.FC = () => {
           {/* Línea de confianza */}
           <Layer z={30}>
             <div style={{ position: "absolute", left: 0, right: 0, top: 1405 }}>
-              <AnimatedWords fontSize={31} weight={500} color={C.sub} letterSpacing="-0.012em" start={96} accentOffset={2}
+              <AnimatedWords fontSize={31} weight={500} color={C.sub} letterSpacing="-0.012em" start={106} accentOffset={2}
                 lines={[{ text: "Tu propia Cuenta de Apple. Sin compartir contraseñas." }]} />
             </div>
           </Layer>

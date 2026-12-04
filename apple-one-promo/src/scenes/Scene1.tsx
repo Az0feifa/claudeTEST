@@ -13,13 +13,13 @@ export const Scene1: React.FC = () => {
   const { fps } = useVideoConfig();
 
   // Línea 1 se "traga" la cámara: zoom en Z hacia el texto y se disuelve (58–74)
-  const zt = whipEase(clamp01((f - 58) / 16));
+  const zt = whipEase(clamp01((f - 78) / 16));
   const l1Scale = 1 + 4.2 * zt;
   const l1Op = 1 - clamp01((zt - 0.15) / 0.6);
   const l1Blur = 40 * zt;
 
   // Línea 2 llega desde el fondo del túnel: scale 0.55 → 1 (z push)
-  const l2t = Easing.out(Easing.exp)(clamp01((f - 66) / 26));
+  const l2t = Easing.out(Easing.exp)(clamp01((f - 86) / 26));
   const l2Scale = 0.55 + 0.45 * l2t;
 
   return (
@@ -28,12 +28,12 @@ export const Scene1: React.FC = () => {
       <AbsoluteFill>
         <div style={{ position: "absolute", inset: 0 }}>
           {ICONS.map((k, i) => {
-            const a = (i / 3) * Math.PI * 2 + (f - 60) * 0.03 + 0.6;
+            const a = (i / 3) * Math.PI * 2 + (f - 80) * 0.03 + 0.6;
             const x = Math.cos(a) * 400;
             const y = Math.sin(a) * 640 * 0.62 + Math.sin(f / 22 + i) * 14;
             const z = Math.sin(a) * 420;
             const dof = Math.abs(z) / 420; // 0 = en foco
-            const appear = sp(f, fps, SPR_ICON, 62 + i * 5);
+            const appear = sp(f, fps, SPR_ICON, 82 + i * 5);
             const wig = Math.sin(f / 15 + i) * 8;
             return (
               <div
@@ -42,7 +42,7 @@ export const Scene1: React.FC = () => {
                   position: "absolute", left: 540, top: 960, width: 0, height: 0,
                   transform: `translate(${x * (1200 / (1200 - z))}px, ${y * (1200 / (1200 - z))}px) scale(${Math.max(0, appear) * (1200 / (1200 - z))}) rotateZ(${wig}deg)`,
                   filter: `blur(${dof * 9}px)`,
-                  opacity: clamp01((f - 60) / 6),
+                  opacity: clamp01((f - 80) / 6),
                 }}
               >
                 <div style={{ position: "absolute", left: -125, top: -125 }}>
@@ -55,7 +55,7 @@ export const Scene1: React.FC = () => {
       </AbsoluteFill>
 
       {/* Línea 1 */}
-      {f < 80 && (
+      {f < 100 && (
         <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", transform: `scale(${l1Scale})`, opacity: l1Op, filter: l1Blur > 0.5 ? `blur(${l1Blur}px)` : undefined }}>
           <AnimatedWords
             fontSize={228}
@@ -67,12 +67,12 @@ export const Scene1: React.FC = () => {
       )}
 
       {/* Línea 2 */}
-      {f >= 66 && (
+      {f >= 86 && (
         <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", transform: `scale(${l2Scale})` }}>
           <AnimatedWords
             fontSize={132}
             lineHeight={0.98}
-            start={70}
+            start={90}
             stagger={3}
             lines={[
               { text: "TUS 3" },

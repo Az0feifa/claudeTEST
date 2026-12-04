@@ -29,8 +29,8 @@ export const WhipFilter: React.FC<{ id: string; blur: number; ca: number }> = ({
  * bezier(.85,0,.15,1), blur direccional + CA) y whip-out de 8 frames.
  * Debe ir DENTRO de un <Sequence> (usa el frame local).
  */
-export const WhipScene: React.FC<{ duration: number; dir?: 1 | -1; id: string; children: React.ReactNode; skipIn?: boolean }> = ({
-  duration, dir = 1, id, children, skipIn,
+export const WhipScene: React.FC<{ duration: number; dir?: 1 | -1; id: string; children: React.ReactNode; skipIn?: boolean; noBlur?: boolean }> = ({
+  duration, dir = 1, id, children, skipIn, noBlur,
 }) => {
   const f = useCurrentFrame();
   const tin = skipIn ? 1 : clamp01(f / WHIP_IN);
@@ -40,7 +40,8 @@ export const WhipScene: React.FC<{ duration: number; dir?: 1 | -1; id: string; c
   const eout = whipEase(tout);
   const peakIn = bell(tin);
   const peakOut = bell(tout * 0.999) * (tout > 0 ? 1 : 0);
-  const blur = 34 * Math.max(peakIn, tout > 0 ? Math.sin((Math.PI / 2) * tout) : 0);
+  // blur solo en el whip de entrada: dos capas con filtro solapadas generaban mosaico en el render por software
+  const blur = noBlur ? 0 : 34 * peakIn;
   const ca = 4 * Math.max(peakIn, tout);
   const x = dir * 1100 * inv - dir * 900 * eout;
   const rot = -12 * inv + 8 * eout;

@@ -8,7 +8,7 @@ import { whipCss } from "../components/Whip";
 import { C, FONT } from "../theme";
 import { bell, clamp01, SPR_ICON, sp, whipEase } from "../motion";
 
-const SUB = 130; // frames por sub-escena
+const SUB = 128; // 3 beats // frames por sub-escena
 const GAP_X = 1500;
 const GAP_Z = 350;
 
