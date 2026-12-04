@@ -48,7 +48,7 @@ const MotionBlurGate: React.FC<{ children: React.ReactNode }> = ({ children }) =
   );
 };
 
-export const AUDIO_FILE = "audio/track.wav";
+export const AUDIO_FILE = "audio/track.mp3";
 
 export const Promo: React.FC = () => {
   const [handle] = React.useState(() => delayRender("fonts"));

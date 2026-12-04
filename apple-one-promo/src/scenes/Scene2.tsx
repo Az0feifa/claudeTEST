@@ -37,11 +37,11 @@ const ServiceCard: React.FC<{ item: Item; index: number; p: number }> = ({ item,
     <div
       style={{
         position: "absolute", left: 540 - 480, top: 960 - 540, width: 960, height: 1080,
-        transform: `translate3d(${index * GAP_X}px, ${Math.sin(f / 35 + index) * 10}px, ${-index * GAP_Z}px) rotateY(${Math.sin(f / 50 + index) * 5}deg) rotateX(${Math.cos(f / 60 + index) * 2.5}deg)`,
+        transform: `translate3d(${index * GAP_X}px, ${Math.sin(f / 60 + index) * 3}px, ${-index * GAP_Z}px) rotateY(${Math.sin(f / 90 + index) * 1.2}deg) rotateX(${Math.cos(f / 100 + index) * 0.6}deg)`,
         filter: dof > 0.3 ? `blur(${dof}px)` : undefined,
       }}
     >
-      <GlassCard tint={item.tint} radius={90} style={{ width: "100%", height: "100%" }} shine={((rf * 2.2) % 260) - 60}>
+      <GlassCard tint={item.tint} radius={90} style={{ width: "100%", height: "100%" }}>
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 22, fontFamily: FONT }}>
           {/* Ícono + ondas */}
           <div style={{ display: "flex", alignItems: "center", gap: 34, height: 270 }}>

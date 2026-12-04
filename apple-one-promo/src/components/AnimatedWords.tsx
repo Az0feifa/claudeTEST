@@ -59,15 +59,14 @@ export const AnimatedWords: React.FC<Props> = ({
               const idx = gi++;
               const f = frame - start - idx * stagger;
               const p = sp(f, fps, SPR_TEXT);
-              const lin = clamp01(f / 28);
-              const accent = ACCENTS[(idx + accentOffset) % 3];
+              const lin = clamp01(f / 46);
+              const accent = ACCENTS[(li + accentOffset) % 3];
               const final = line.color ?? color;
-              let col = interpolateColors(lin, [0, 0.45, 1], [accent, accent, final]);
+              let col = interpolateColors(lin, [0, 0.3, 1], [accent, accent, final]);
               if (line.sweep) {
                 const s0 = line.sweep.at + wi * (line.sweep.stagger ?? 5);
                 col = interpolateColors(frame, [s0 - 1, s0 + 8, s0 + 24], [col, line.sweep.flash, line.sweep.to]);
               }
-              const glow = (1 - lin) * 18;
               return (
                 <span
                   key={wi}
@@ -78,7 +77,6 @@ export const AnimatedWords: React.FC<Props> = ({
                     transform: `translateY(${55 * (1 - p)}px) scale(${0.85 + 0.15 * p})`,
                     filter: `blur(${14 * (1 - clamp01(p))}px)`,
                     opacity: clamp01(p * 2.2),
-                    textShadow: glow > 0.5 ? `0 0 ${glow}px ${accent}55` : undefined,
                     willChange: "transform, filter",
                   }}
                 >

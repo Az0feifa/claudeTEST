@@ -40,7 +40,7 @@ const Row: React.FC<{ row: (typeof ROWS)[number]; i: number }> = ({ row, i }) =>
         opacity: clamp01(p * 2.5), filter: `blur(${(1 - clamp01(p)) * 10}px)`,
       }}
     >
-      <GlassCard tint={row.tint} radius={70} style={{ width: "100%", height: "100%" }} shine={((f * 1.6 + i * 60) % 300) - 70}>
+      <GlassCard tint={row.tint} radius={70} style={{ width: "100%", height: "100%" }}>
         <div style={{ position: "absolute", left: 50, top: "50%", transform: `translateY(-50%) scale(${ip}) rotateZ(${wig}deg)` }}>
           <AppIcon kind={row.kind} size={125} />
         </div>
@@ -63,8 +63,8 @@ export const Scene4: React.FC = () => {
   // Pull-back de cámara + parallax
   const pb = 1 - Math.pow(1 - clamp01((f - 6) / 80), 3);
   const camScale = 1 + 0.07 * (1 - pb);
-  const rotY = Math.sin(f / 80) * 2.4 * pb;
-  const rotX = Math.cos(f / 95) * 1.3 * pb;
+  const rotY = Math.sin(f / 120) * 0.8 * pb;
+  const rotX = Math.cos(f / 140) * 0.4 * pb;
   const d = f - IMPACT;
   const shake = d >= 0 && d < 22 ? Math.exp(-d / 6) : 0;
   const shx = Math.sin(d * 2.3) * 12 * shake;

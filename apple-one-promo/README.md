@@ -11,7 +11,7 @@ npm run audio    # regenera public/audio/track.wav
 
 Si Remotion no puede descargar su Chrome: `BROWSER_EXECUTABLE=/ruta/a/chrome npm run render`.
 
-## Audio
+## Audio (pista actual: Velocity_X.mp3 recortada a 15 s en public/audio/track.mp3; abajo, el generador procedural anterior)
 Las bibliotecas externas (Mixkit / Pixabay / Wikimedia) estaban bloqueadas por la red del entorno, así que
 `scripts/generate-audio.mjs` sintetiza `public/audio/track.wav` (120 BPM: kick, claps, hats, sub-bass, arpegio,
 whooshes en cada corte —frames 150/280/410/540/660—, riser e impacto en el frame 700 del precio).
