@@ -61,7 +61,7 @@ export const Promo: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: "#F5F7FA" }}>
       <Audio
         src={staticFile(AUDIO_FILE)}
-        volume={(f) => interpolate(f, [0, 20, 830, 900], [0, 0.9, 0.9, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+        volume={(f) => interpolate(f, [0, 20, 830, 900], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
       />
       <MotionBlurGate>
         <Content />

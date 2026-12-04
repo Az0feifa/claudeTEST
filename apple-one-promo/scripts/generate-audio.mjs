@@ -81,7 +81,7 @@ for (const kt of kickTimes) {
     const f = 46 + 110 * Math.exp(-t / 0.035);
     ph += (2 * Math.PI * f) / SR;
     const click = t < 0.004 ? rnd() * 0.5 : 0;
-    return (Math.sin(ph) * Math.exp(-t / 0.16) * 1.0 + click) * 0.95;
+    return (Math.sin(ph) * Math.exp(-t / 0.2) * 1.15 + click) * 1.0;
   });
 }
 // clap/snap on beats 2 & 4 (every odd beat), from the start
@@ -153,7 +153,7 @@ for (let t = 0, i = 0; t < DUR - 0.3; t += BEAT, i++) {
   addDuckable(t, BEAT * 0.95, (tt) => {
     ph += (2 * Math.PI * f) / SR;
     const env = Math.min(1, tt / 0.01) * Math.exp(-tt / 0.5);
-    return (Math.sin(ph) + 0.25 * Math.sin(2 * ph) + 0.08 * Math.sin(3 * ph)) * env * 0.55;
+    return (Math.sin(ph) + 0.25 * Math.sin(2 * ph) + 0.08 * Math.sin(3 * ph)) * env * 0.85;
   });
 }
 
@@ -175,13 +175,13 @@ for (let t = arpStart, i = 0; t < DUR - 0.3; t += BEAT / 2, i++) {
 }
 // pad swell chords (very soft) per 2 bars from 2.5s
 const chords = [[220, 261.63, 329.63], [174.61, 220, 261.63], [196, 246.94, 293.66], [220, 277.18, 329.63]];
-for (let t = f2s(150), i = 0; t < DUR - 0.5; t += 2, i++) {
+for (let t = 0, i = 0; t < DUR - 0.5; t += 2, i++) {
   const ch = chords[i % 4];
   addDuckable(t, 2.2, (tt) => {
     const env = Math.min(1, tt / 0.5) * Math.exp(-Math.max(0, tt - 1.6) / 0.25);
     let s = 0;
     for (const f of ch) s += Math.sin(2 * Math.PI * f * tt) + 0.5 * Math.sin(2 * Math.PI * f * 1.003 * tt);
-    return s * env * 0.035;
+    return s * env * 0.085;
   }, { send: 0.5 });
 }
 
@@ -253,6 +253,54 @@ for (const w of whips) whoosh(w < 0.2 ? 0.4 : w + 0.12, w === 0 ? 0.4 : 0.42, w 
 // small tick at the "3 ESPACIOS" entry and price flash
 add(f2s(668), 0.2, (t) => Math.sin(2 * Math.PI * 520 * t) * Math.exp(-t / 0.05) * 0.1, { send: 0.3 });
 
+
+// ---------- ÉPICO: cuerdas/metales + taiko + risers ----------
+const bigChords = [[110, 164.81, 220, 329.63, 440], [87.31, 130.81, 174.61, 261.63, 349.23], [130.81, 196, 261.63, 392, 523.25], [98, 146.83, 196, 293.66, 392]];
+// stabs de metal en cada compás (cada 2 s) y en los cortes
+for (let t = 0.0, i = 0; t < DUR - 0.5; t += 2, i++) {
+  if (t >= breakStart && t < impactT) continue;
+  const ch = bigChords[i % 4];
+  addDuckable(t, 1.3, (tt) => {
+    let s = 0;
+    for (const f of ch) for (let h = 1; h <= 6; h++) s += Math.sin(2 * Math.PI * f * h * tt + h) / h * (1 + 0.004 * Math.sin(tt * 30));
+    return s * Math.min(1, tt / 0.012) * Math.exp(-tt / 0.45) * 0.085;
+  }, { send: 0.45, pan: 0 });
+}
+// stab gigante con el impacto del precio
+{
+  const ch = bigChords[0];
+  add(impactT, 2.6, (tt) => {
+    let s = 0;
+    for (const f of ch) for (let h = 1; h <= 7; h++) s += Math.sin(2 * Math.PI * f * h * tt) / h;
+    return s * Math.min(1, tt / 0.008) * Math.exp(-tt / 0.9) * 0.16;
+  }, { send: 0.6 });
+}
+// taiko / toms: pulso en el beat 4 de cada compás y relleno antes de cada corte
+function taiko(t0, f0 = 85, g = 1) {
+  let ph = 0;
+  add(t0, 0.7, (tt) => {
+    ph += (2 * Math.PI * (f0 + 60 * Math.exp(-tt / 0.03))) / SR;
+    const n = tt < 0.012 ? rnd() * 0.4 : 0;
+    return (Math.sin(ph) * Math.exp(-tt / 0.22) + n) * 0.8 * g;
+  }, { send: 0.35, pan: -0.1 });
+}
+for (let t = 1.5; t < DUR - 0.5; t += 2) if (!(t >= breakStart && t < impactT)) taiko(t, 78, 0.9);
+for (const w of whips.slice(1)) {
+  taiko(w - 0.25, 100, 0.8); taiko(w - 0.125, 90, 0.9); taiko(w, 70, 1.2);
+}
+// mini-risers antes de cada corte
+for (const w of whips.slice(1, 5)) {
+  let ph = 0, lp = 0;
+  const len = 0.7;
+  add(w - len, len, (tt) => {
+    const x = tt / len;
+    ph += (2 * Math.PI * (300 * Math.pow(6, x))) / SR;
+    const n = rnd();
+    lp += (0.05 + 0.5 * x) * (n - lp);
+    return (Math.sin(ph) * 0.07 + (n - lp) * 0.3) * x * x;
+  }, { send: 0.3 });
+}
+
 // ---------- reverb (Schroeder) ----------
 function reverb(inp, delays, fb = 0.78) {
   const out = new Float32Array(N);
@@ -278,21 +326,21 @@ function reverb(inp, delays, fb = 0.78) {
   }
   return out;
 }
-const rvL = reverb(sendL, [1557, 1617, 1491, 1422]);
-const rvR = reverb(sendR, [1580, 1640, 1514, 1445]);
+const rvL = reverb(sendL, [1557, 1617, 1491, 1422], 0.84);
+const rvR = reverb(sendR, [1580, 1640, 1514, 1445], 0.84);
 for (let i = 0; i < N; i++) {
-  L[i] += rvL[i] * 0.55;
-  R[i] += rvR[i] * 0.55;
+  L[i] += rvL[i] * 0.8;
+  R[i] += rvR[i] * 0.8;
 }
 
 // ---------- master ----------
 let peak = 0;
 for (let i = 0; i < N; i++) {
-  L[i] = Math.tanh(L[i] * 1.15);
-  R[i] = Math.tanh(R[i] * 1.15);
+  L[i] = Math.tanh(L[i] * 1.9);
+  R[i] = Math.tanh(R[i] * 1.9);
   peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));
 }
-const norm = 0.89 / peak;
+const norm = 0.97 / peak;
 const out = Buffer.alloc(44 + N * 4);
 out.write("RIFF", 0); out.writeUInt32LE(36 + N * 4, 4); out.write("WAVE", 8);
 out.write("fmt ", 12); out.writeUInt32LE(16, 16); out.writeUInt16LE(1, 20); out.writeUInt16LE(2, 22);
